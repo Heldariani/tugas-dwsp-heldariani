@@ -64,6 +64,121 @@
             box-shadow: 0 0 15px rgba(251, 191, 36, 0.2); 
         }
 
+        /* Komponen Form Tambah Buku */
+        .wadah-form {
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(251, 191, 36, 0.15);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(12px);
+            display: none;
+        }
+
+        .wadah-form.show {
+            display: block;
+        }
+
+        .wadah-toggle {
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .tombol-toggle {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            background: rgba(251, 191, 36, 0.12);
+            color: #fbbf24;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tombol-toggle:hover {
+            background: rgba(251, 191, 36, 0.18);
+        }
+
+        .wadah-form h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #fbbf24;
+            margin: 0 0 20px 0;
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-grup {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            color: #94a3b8;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #f1f5f9;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #fbbf24;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .tombol-tambah {
+            margin-top: 18px;
+            padding: 15px 26px;
+            border-radius: 999px;
+            border: none;
+            background: #fbbf24;
+            color: #0f172a;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tombol-tambah:hover {
+            background: #fcd34d;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(251, 191, 36, 0.2);
+        }
+
+        .pesan-sukses {
+            color: #86efac;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+
         /* Komponen Tabel Katalog */
         .wadah-tabel { 
             max-width: 900px; 
@@ -132,6 +247,8 @@
             body { padding: 20px 15px; }
             h1 { font-size: 28px; }
             .wadah-pencarian { margin-bottom: 20px; }
+            .wadah-form { padding: 24px; }
+            .grid-form { grid-template-columns: 1fr; }
             
             /* Ubah tabel menjadi bentuk kartu di layar kecil */
             .wadah-tabel { background: transparent; border: none; backdrop-filter: none; }
@@ -181,20 +298,60 @@
         </table>
     </div>
 
+    <div class="wadah-toggle">
+        <button id="toggleFormButton" class="tombol-toggle">Tambah Buku</button>
+    </div>
+
+    <div class="wadah-form" id="wadahFormTambah">
+        <h2>Tambah Buku Baru</h2>
+        <form id="formTambahBuku">
+            <div class="grid-form">
+                <div class="form-grup">
+                    <label class="form-label" for="judulBuku">Judul Buku</label>
+                    <input type="text" id="judulBuku" class="form-input" placeholder="Masukkan judul buku" required>
+                </div>
+                <div class="form-grup">
+                    <label class="form-label" for="penulisBuku">Penulis</label>
+                    <input type="text" id="penulisBuku" class="form-input" placeholder="Masukkan nama penulis" required>
+                </div>
+                <div class="form-grup">
+                    <label class="form-label" for="tahunBuku">Tahun Terbit</label>
+                    <input type="text" id="tahunBuku" class="form-input" placeholder="contoh: 2024" required>
+                </div>
+                <div class="form-grup">
+                    <label class="form-label" for="kategoriBuku">Kategori</label>
+                    <input type="text" id="kategoriBuku" class="form-input" placeholder="Masukkan kategori buku" required>
+                </div>
+                <div class="form-grup">
+                    <label class="form-label" for="coverBuku">URL Cover</label>
+                    <input type="url" id="coverBuku" class="form-input" placeholder="https://..." required>
+                </div>
+                <div class="form-grup">
+                    <label class="form-label" for="deskripsiBuku">Deskripsi Singkat</label>
+                    <textarea id="deskripsiBuku" class="form-textarea" placeholder="Tuliskan deskripsi buku" required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="tombol-tambah">Tambah Buku</button>
+            <p id="pesanTambah" class="pesan-sukses"></p>
+        </form>
+    </div>
+
     <footer>
         &copy; 2026 Noble Library - Heldariani
     </footer>
 
     <script>
         // Database Buku
-        const daftarBuku = [
+        const STORAGE_KEY = 'nobleLibraryDaftarBuku';
+        let daftarBuku = [
             {
                 id: "1",
                 judul: "Filosofi Teras",
                 penulis: "Henry Manampiring",
                 tahun: "2019",
                 kategori: "Self-Improvement",
-                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1546494443i/43444214.jpg"
+                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1546494443i/43444214.jpg",
+                deskripsi: "Sebuah panduan praktis Stoisisme untuk membantu kita hidup lebih tenang dan bahagia di tengah kekacauan dunia modern."
             },
             {
                 id: "2",
@@ -202,7 +359,8 @@
                 penulis: "James Clear",
                 tahun: "2018",
                 kategori: "Pengembangan Diri",
-                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1655988385i/40121378.jpg"
+                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1655988385i/40121378.jpg",
+                deskripsi: "James Clear menjelaskan cara membangun kebiasaan baik dan menghilangkan kebiasaan buruk lewat perubahan kecil 1% setiap hari."
             },
             {
                 id: "3",
@@ -210,9 +368,27 @@
                 penulis: "Leila S. Chudori",
                 tahun: "2017",
                 kategori: "Fiksi Sejarah",
-                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1507711202i/36391448.jpg"
+                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1507711202i/36391448.jpg",
+                deskripsi: "Sebuah novel yang menceritakan perjuangan aktivis mahasiswa di era 98, tentang kehilangan, keberanian, dan rasa yang tak pernah padam."
             }
         ];
+
+        function loadDaftarBuku() {
+            const tersimpan = localStorage.getItem(STORAGE_KEY);
+            if (tersimpan) {
+                try {
+                    daftarBuku = JSON.parse(tersimpan);
+                } catch (error) {
+                    console.warn('Gagal memuat data buku tersimpan:', error);
+                }
+            }
+        }
+
+        function simpanDaftarBuku() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(daftarBuku));
+        }
+
+        loadDaftarBuku();
 
         // Fungsi merender data array ke dalam HTML tabel
         function renderTabel() {
@@ -240,6 +416,59 @@
         });
 
         renderTabel();
+
+        const toggleFormButton = document.getElementById('toggleFormButton');
+        const wadahFormTambah = document.getElementById('wadahFormTambah');
+        const formTambahBuku = document.getElementById('formTambahBuku');
+        const pesanTambah = document.getElementById('pesanTambah');
+
+        toggleFormButton.addEventListener('click', function() {
+            const isVisible = wadahFormTambah.classList.toggle('show');
+            toggleFormButton.textContent = isVisible ? 'Sembunyikan Form' : 'Tambah Buku';
+        });
+
+        function validasiTahun(tahun) {
+            return /^\d{4}$/.test(tahun);
+        }
+
+        formTambahBuku.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const judul = document.getElementById('judulBuku').value.trim();
+            const penulis = document.getElementById('penulisBuku').value.trim();
+            const tahun = document.getElementById('tahunBuku').value.trim();
+            const kategori = document.getElementById('kategoriBuku').value.trim();
+            const cover = document.getElementById('coverBuku').value.trim();
+            const deskripsi = document.getElementById('deskripsiBuku').value.trim();
+
+            if (!validasiTahun(tahun)) {
+                pesanTambah.textContent = 'Masukkan tahun terbit valid, misalnya 2024.';
+                pesanTambah.style.color = '#f87171';
+                return;
+            }
+
+            const bukuBaru = {
+                id: Date.now().toString(),
+                judul,
+                penulis,
+                tahun,
+                kategori,
+                cover,
+                deskripsi
+            };
+
+            daftarBuku.push(bukuBaru);
+            simpanDaftarBuku();
+            renderTabel();
+            formTambahBuku.reset();
+            pesanTambah.textContent = `Buku "${judul}" berhasil ditambahkan.`;
+            pesanTambah.style.color = '#86efac';
+            document.getElementById('inputPencarian').value = '';
+
+            setTimeout(() => {
+                pesanTambah.textContent = '';
+            }, 4000);
+        });
     </script>
 </body>
 </html>

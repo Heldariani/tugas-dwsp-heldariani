@@ -150,7 +150,8 @@
 
     <script>
         // Database Buku
-        const daftarBuku = [
+        const STORAGE_KEY = 'nobleLibraryDaftarBuku';
+        let daftarBuku = [
             {
                 id: "1",
                 judul: "Filosofi Teras",
@@ -179,6 +180,19 @@
                 deskripsi: "Sebuah novel yang menceritakan perjuangan aktivis mahasiswa di era 98, tentang kehilangan, keberanian, dan rasa yang tak pernah padam."
             }
         ];
+
+        function loadDaftarBuku() {
+            const tersimpan = localStorage.getItem(STORAGE_KEY);
+            if (tersimpan) {
+                try {
+                    daftarBuku = JSON.parse(tersimpan);
+                } catch (error) {
+                    console.warn('Gagal memuat data buku tersimpan:', error);
+                }
+            }
+        }
+
+        loadDaftarBuku();
 
         // Mengambil parameter ID dari URL untuk mencari buku yang sesuai
         const params = new URLSearchParams(window.location.search);
