@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <title>The Noble Library - Digital Catalog</title>
+    
+    <style>
+        /* Reset Global */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Tata Letak & Background Utama */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: radial-gradient(circle at top, #1e293b, #0f172a); 
+            color: #f1f5f9; 
+            margin: 0; 
+            overflow-x: hidden;
+            padding: 40px 20px; 
+            min-height: 100vh;
+        }
+
+        /* Tipografi Dasar */
+        h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 38px;
+            color: #fbbf24;
+            text-align: center; 
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .deskripsi {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        /* Komponen Pencarian */
+        .wadah-pencarian { 
+            max-width: 900px; 
+            margin: 0 auto 30px auto; 
+        }
+
+        .input-pencarian { 
+            width: 100%;
+            padding: 15px 25px; 
+            background: #1e293b;
+            border: 1px solid #334155; 
+            border-radius: 50px; 
+            color: white;
+            font-size: 16px; 
+            transition: 0.3s;
+        }
+
+        .input-pencarian:focus { 
+            outline: none; 
+            border-color: #fbbf24; 
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.2); 
+        }
+
+        /* Komponen Tabel Katalog */
+        .wadah-tabel { 
+            max-width: 900px; 
+            width: 100%;
+            margin: 0 auto; 
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 16px; 
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        
+        th { 
+            background-color: rgba(251, 191, 36, 0.1); 
+            color: #fbbf24; 
+            padding: 20px; 
+            text-align: left; 
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #fbbf24;
+        }
+
+        td { 
+            padding: 18px 20px; 
+            border-bottom: 1px solid #334155; 
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+
+        tr:hover { background: rgba(255,255,255,0.03); }
+
+        /* Link & Badge Interaktif */
+        .link-buku { 
+            color: #fbbf24; 
+            text-decoration: none; 
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .link-buku:hover { 
+            color: #fcd34d; 
+            text-decoration: underline; 
+        }
+
+        .badge {
+            background: #334155;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* --- Media Queries --- */
+        /* Tampilan Mobile */
+        @media (max-width: 768px) {
+            body { padding: 20px 15px; }
+            h1 { font-size: 28px; }
+            .wadah-pencarian { margin-bottom: 20px; }
+            
+            /* Ubah tabel menjadi bentuk kartu di layar kecil */
+            .wadah-tabel { background: transparent; border: none; backdrop-filter: none; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { display: none; }
+            tr { 
+                background: rgba(30, 41, 59, 0.6); 
+                border: 1px solid rgba(255,255,255,0.05); 
+                border-radius: 12px; 
+                margin-bottom: 20px; 
+            }
+            td { 
+                position: relative; 
+                padding: 15px 15px 15px 40%; 
+                text-align: right; 
+                border-bottom: 1px solid rgba(255,255,255,0.05); 
+            }
+            td:last-child { border-bottom: none; }
+            td::before { content: attr(data-label); position: absolute; left: 15px; top: 15px; width: calc(40% - 20px); text-align: left; font-size: 13px; font-weight: bold; color: #94a3b8; text-transform: uppercase; }
+            td[data-label="Judul Buku"] { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>The Noble Library</h1>
+    <p class="deskripsi">Koleksi literatur pilihan untuk transformasi intelektual.</p>
+
+    <div class="wadah-pencarian">
+        <input type="text" id="inputPencarian" class="input-pencarian" placeholder="Cari berdasarkan judul, penulis, atau kategori...">
+    </div>
+
+    <div class="wadah-tabel">
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Judul Buku</th>
+                    <th>Penulis</th>
+                    <th>Tahun</th>
+                    <th>Kategori</th>
+                </tr>
+            </thead>
+            <tbody id="isiTabel">
+                <!-- Data Buku diisi melalui JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        &copy; 2026 Noble Library - Heldariani
+    </footer>
+
+    <script>
+        // Database Buku
+        const daftarBuku = [
+            {
+                id: "1",
+                judul: "Filosofi Teras",
+                penulis: "Henry Manampiring",
+                tahun: "2019",
+                kategori: "Self-Improvement",
+                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1546494443i/43444214.jpg"
+            },
+            {
+                id: "2",
+                judul: "Atomic Habits",
+                penulis: "James Clear",
+                tahun: "2018",
+                kategori: "Pengembangan Diri",
+                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1655988385i/40121378.jpg"
+            },
+            {
+                id: "3",
+                judul: "Laut Bercerita",
+                penulis: "Leila S. Chudori",
+                tahun: "2017",
+                kategori: "Fiksi Sejarah",
+                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1507711202i/36391448.jpg"
+            }
+        ];
+
+        // Fungsi merender data array ke dalam HTML tabel
+        function renderTabel() {
+            const tableBody = document.getElementById('isiTabel');
+            tableBody.innerHTML = daftarBuku.map((buku, index) => `
+                <tr>
+                <td data-label="No." style="color: #64748b;">${index + 1}</td>
+                <td data-label="Judul Buku"><a href="detail.html?id=${buku.id}" class="link-buku">${buku.judul}</a></td>
+                <td data-label="Penulis">${buku.penulis}</td>
+                <td data-label="Tahun">${buku.tahun}</td>
+                <td data-label="Kategori"><span class="badge">${buku.kategori}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // Fungsi Pencarian Otomatis
+        document.getElementById('inputPencarian').addEventListener('keyup', function() {
+            const keyword = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#isiTabel tr');
+            
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(keyword) ? '' : 'none';
+            });
+        });
+
+        renderTabel();
+    </script>
+</body>
+</html>

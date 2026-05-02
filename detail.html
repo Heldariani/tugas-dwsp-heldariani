@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <title>Detail Buku - Noble View</title>
+    <style>
+        /* Reset Global */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Tata Letak & Background Utama */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #0f172a; 
+            color: #f1f5f9; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Komponen Kartu Utama */
+        .kartu-detail {
+            background: #1e293b;
+            max-width: 850px;
+            width: 100%;
+            display: flex;
+            gap: 40px;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            border: 1px solid rgba(251, 191, 36, 0.15);
+        }
+
+        /* Bagian Cover Buku */
+        .cover-area {
+            flex: 1;
+            text-align: center;
+        }
+
+        .cover-area img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: 0.4s;
+        }
+
+        .cover-area img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Bagian Informasi Teks */
+        .info-area {
+            flex: 1.5;
+        }
+
+        .info-area h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #fbbf24;
+            margin-top: 0;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .grup-info {
+            margin-bottom: 15px;
+        }
+
+        .info-bar {
+            display: flex; 
+            gap: 30px; 
+            margin-bottom: 15px;
+        }
+
+        .label {
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .isi {
+            font-size: 18px;
+            color: #f1f5f9;
+            font-weight: 400;
+        }
+
+        .deskripsi-teks {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #94a3b8;
+            margin-top: 10px;
+            text-align: justify;
+        }
+
+        /* Tombol Aksi */
+        .tombol-kembali {
+            margin-top: 35px;
+            display: inline-block;
+            padding: 14px 28px;
+            background: #fbbf24;
+            color: #0f172a;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .tombol-kembali:hover {
+            background: #fcd34d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.2);
+        }
+
+        /* --- Media Queries --- */
+        /* Layar Tablet & Mobile */
+        @media (max-width: 768px) {
+            .kartu-detail { flex-direction: column; padding: 25px; gap: 25px; }
+            .cover-area img { max-width: 220px; }
+            .info-area h2 { font-size: 28px; margin-bottom: 15px; }
+            .info-bar { flex-direction: column; gap: 15px; }
+            .tombol-kembali { display: block; text-align: center; width: 100%; margin-top: 25px; }
+        }
+
+        /* Layar Smartphone Kecil */
+        @media (max-width: 480px) {
+            .kartu-detail { padding: 20px; gap: 20px; }
+            .cover-area img { max-width: 160px; }
+            .info-area h2 { font-size: 24px; margin-bottom: 10px; }
+            .isi { font-size: 16px; }
+            .deskripsi-teks { font-size: 14px; }
+            .tombol-kembali { padding: 12px; font-size: 14px; margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kontainer Data Buku -->
+    <div id="kontenDetail"></div>
+
+    <script>
+        // Database Buku
+        const daftarBuku = [
+            {
+                id: "1",
+                judul: "Filosofi Teras",
+                penulis: "Henry Manampiring",
+                tahun: "2019",
+                kategori: "Self-Improvement",
+                cover: "https://cdn.gramedia.com/uploads/picture_meta/2023/11/27/kjf6cgigkomf6sy9o5qauu.jpg",
+                deskripsi: "Sebuah panduan praktis Stoisisme untuk membantu kita hidup lebih tenang dan bahagia di tengah kekacauan dunia modern."
+            },
+            {
+                id: "2",
+                judul: "Atomic Habits",
+                penulis: "James Clear",
+                tahun: "2018",
+                kategori: "Pengembangan Diri",
+                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1655988385i/40121378.jpg",
+                deskripsi: "James Clear menjelaskan cara membangun kebiasaan baik dan menghilangkan kebiasaan buruk lewat perubahan kecil 1% setiap hari."
+            },
+            {
+                id: "3",
+                judul: "Laut Bercerita",
+                penulis: "Leila S. Chudori",
+                tahun: "2017",
+                kategori: "Fiksi Sejarah",
+                cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1516602134i/36393774.jpg",
+                deskripsi: "Sebuah novel yang menceritakan perjuangan aktivis mahasiswa di era 98, tentang kehilangan, keberanian, dan rasa yang tak pernah padam."
+            }
+        ];
+
+        // Mengambil parameter ID dari URL untuk mencari buku yang sesuai
+        const params = new URLSearchParams(window.location.search);
+        const idBuku = params.get('id');
+        const buku = daftarBuku.find(b => b.id === idBuku);
+
+        const container = document.getElementById('kontenDetail');
+
+        // Render komponen HTML berdasarkan ada/tidaknya data buku
+        if (buku) {
+            container.innerHTML = `
+                <div class="kartu-detail">
+                    <div class="cover-area">
+                        <img src="${buku.cover}" alt="Cover ${buku.judul}">
+                    </div>
+                    <div class="info-area">
+                        <span class="label">Judul Koleksi</span>
+                        <h2>${buku.judul}</h2>
+                        
+                        <div class="grup-info">
+                            <span class="label">Penulis</span>
+                            <div class="isi">${buku.penulis}</div>
+                        </div>
+
+                        <div class="info-bar">
+                            <div>
+                                <span class="label">Tahun</span>
+                                <div class="isi">${buku.tahun}</div>
+                            </div>
+                            <div>
+                                <span class="label">Kategori</span>
+                                <div class="isi">${buku.kategori}</div>
+                            </div>
+                        </div>
+
+                        <div class="grup-info">
+                            <span class="label">Sinopsis</span>
+                            <div class="deskripsi-teks">${buku.deskripsi}</div>
+                        </div>
+
+                        <a href="index.html" class="tombol-kembali">← Kembali ke Katalog</a>
+                    </div>
+                </div>
+            `;
+        } else {
+            container.innerHTML = `<h1>Data tidak ditemukan</h1><a href="index.html" class="tombol-kembali">Kembali</a>`;
+        }
+    </script>
+</body>
+</html>
